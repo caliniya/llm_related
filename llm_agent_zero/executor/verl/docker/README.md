@@ -1,3 +1,18 @@
+# 框架的训练与推理环境（解题端快照）
+
+先分清硬件平台、训练后端和推理后端，再阅读相应构建配方。这里描述的是这个快照的环境，不是整个学习仓库的依赖表。
+
+**本地阅读入口：** [`Dockerfile.ngc.vllm`](Dockerfile.ngc.vllm) → [`Dockerfile.rocm`](Dockerfile.rocm) → [`verl0.5-cu126-torch2.7.1-fa2.8.0/`](verl0.5-cu126-torch2.7.1-fa2.8.0/README.md)
+
+**其他子目录：**
+
+- [`verl0.4-cu124-torch2.6-fa2.7.4/`](verl0.4-cu124-torch2.6-fa2.7.4/README.md)：镜像分层：verl0.4-cu124-torch2.6-fa2.7.4
+- [`verl0.5-preview-cu128-torch2.7.1-fa2.8.0/`](verl0.5-preview-cu128-torch2.7.1-fa2.8.0/README.md)：镜像分层：verl0.5-preview-cu128-torch2.7.1-fa2.8.0
+
+[上一级](../README.md) · [共用讲解与自检](../../../../code-r1/docker/README.md) · [仓库学习地图](../../../../README.md)
+
+---
+
 # Dockerfiles of verl
 
 We provide pre-built Docker images for quick setup. And from this version, we utilize a new image release hierarchy for productivity and stability.

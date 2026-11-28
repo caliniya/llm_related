@@ -1,3 +1,17 @@
+# SPPO 的对比反馈与策略更新（出题端快照）
+
+先追踪专用 Ray trainer 如何整理候选和奖励，再进 actor 查看策略目标，最后回查 worker 把计算放在哪个角色上。
+
+**本地阅读入口：** [`main_sppo.py`](main_sppo.py) → [`sppo_ray_trainer.py`](sppo_ray_trainer.py) → [`dp_actor.py`](dp_actor.py) → [`sppo_worker.py`](sppo_worker.py)
+
+**其他子目录：**
+
+- [`config/`](config/README.md)：SPPO 的训练器配置
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/recipe/sppo/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 # SPPO: Self-Play Preference Optimization for Language Model Alignment
 
 This repository hosts the community implementation for the paper [Self-Play Preference Optimization for Language Model Alignment](https://arxiv.org/abs/2405.00675). SPPO can significantly enhance the performance of an LLM without strong external signals such as responses or preferences from GPT-4. It can outperform the model trained with iterative direct preference optimization (DPO), among other methods. SPPO is theoretically grounded, ensuring that the LLM can converge to the von Neumann winner (i.e., Nash equilibrium) under general, potentially intransitive preference, and empirically validated through extensive evaluations on multiple datasets.

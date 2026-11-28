@@ -1,3 +1,13 @@
+# 拆开放置不同训练角色（出题端快照）
+
+这里把一般训练入口和资源放置的改动分开写在 main、补丁与配置中，用来研究 worker 如何使用不同的资源池。
+
+**本地阅读入口：** [`main_ppo_split.py`](main_ppo_split.py) → [`split_monkey_patch.py`](split_monkey_patch.py) → [`config/`](config/README.md)
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/examples/split_placement/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 # Split Placement Example
 Here we introduce how to run the naive implementation of the split placement of PPO algorithm.
 We will release the complete version of flexible placement in the near future.

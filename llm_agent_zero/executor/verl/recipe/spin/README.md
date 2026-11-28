@@ -1,3 +1,17 @@
+# SPIN 的自对弈训练组件（解题端快照）
+
+专用 trainer、actor 和算法文件将对照回答带入策略更新。先看训练器如何组织成对样本，再研究损失，而非把它当作普通监督微调。
+
+**本地阅读入口：** [`main_spin.py`](main_spin.py) → [`spin_trainer.py`](spin_trainer.py) → [`core_algos.py`](core_algos.py) → [`dp_actor.py`](dp_actor.py)
+
+**其他子目录：**
+
+- [`config/`](config/README.md)：SPIN 配方参数
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/recipe/spin/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 # SPIN: Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models
 
 This repository hosts a `verl` recipe inspired by the paper **"Self-Play Fine-Tuning Converts Weak Language Models to Strong Language Models"** (SPIN). SPIN is a language model finetuning algorithm that enables iterative self-improvement through a self-play mechanism inspired by game theory.

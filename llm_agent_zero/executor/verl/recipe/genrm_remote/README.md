@@ -1,3 +1,13 @@
+# 把回答交给远程生成式裁判（解题端快照）
+
+远程奖励函数把题目、候选和真值交给另一服务，并把裁判回应映射成训练分。模型裁判的输出不等同于数学真值。
+
+**本地阅读入口：** [`reward_function.py`](reward_function.py) → [`run_genrm_remote.sh`](run_genrm_remote.sh)
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/recipe/genrm_remote/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 # Generative Reward Model
 
 ## Scripts

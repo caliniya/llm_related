@@ -1,3 +1,15 @@
+# 镜像分层：verl0.4-cu124-torch2.6-fa2.7.4
+
+基础 Dockerfile 固定公共环境；应用层在此之上增加相应推理或 Megatron 组件。目录名中的 CUDA、Torch 与 FlashAttention 是这套配方的组合。
+
+**阅读入口：** [`Dockerfile.base`](Dockerfile.base) → [`Dockerfile.app.sglang.vllm.mcore0.12`](Dockerfile.app.sglang.vllm.mcore0.12) → [`Dockerfile.app.sglang.vllm.mcore0.13.preview`](Dockerfile.app.sglang.vllm.mcore0.13.preview)
+
+**自检：** 在应用层定位基础镜像引用，再读后端特有的安装步骤；这个组合能否直接与其他目录的基础层互换？
+
+[上一级](../README.md) · [本实验入口](../../README.md) · [仓库学习地图](../../../README.md)
+
+---
+
 # verl image with verl v0.4.x
 
 ## Important packages version

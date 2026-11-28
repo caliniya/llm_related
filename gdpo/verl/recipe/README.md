@@ -1,3 +1,23 @@
+# 从通用框架到具体训练配方（GDPO快照）
+
+配方通常在基本训练器上补上数据转换、奖励或专用训练循环。初学先从可解释的字符计数任务入手，再看一种专用 trainer。
+
+**本地阅读入口：** [`char_count/`](char_count/README.md) → [`dapo/`](dapo/README.md) → [`r1/`](r1/README.md)
+
+**其他子目录：**
+
+- [`entropy/`](entropy/README.md)：从策略熵观察更新受哪些 token 影响
+- [`genrm_remote/`](genrm_remote/README.md)：把回答交给远程生成式裁判
+- [`minicpmo/`](minicpmo/README.md)：多模态模型专用的 RL 数据读取
+- [`prime/`](prime/README.md)：PRIME 的奖励与策略训练
+- [`retool/`](retool/README.md)：工具交互数据的 SFT 与训练配方
+- [`spin/`](spin/README.md)：SPIN 的自对弈训练组件
+- [`sppo/`](sppo/README.md)：SPPO 的对比反馈与策略更新
+
+[上一级](../README.md) · [共用讲解与自检](../../../code-r1/recipe/README.md) · [仓库学习地图](../../../README.md)
+
+---
+
 # Recipe
 The examples under `recipes/` are representative extensions to verl for specific end-to-end RL training recipes.
 The help the community reproduce experiments, verl team provides a snapshot of the codebase when each recipe is initially PR'ed to verl main. You can find them via [github branches](https://github.com/volcengine/verl/branches/all?query=recipe)

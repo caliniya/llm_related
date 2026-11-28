@@ -1,3 +1,17 @@
+# 语言模型蒸馏：在谁生成的文本上，比较谁的分布？
+
+这里的基础实验让两个 Qwen 模型在兼容的 token 位置上比较预测。先区分两种选择：**轨迹来自数据还是学生**，以及**损失采用哪个方向的 KL**。这两件事并不相同；不同分词器不能直接复用这套逐位置比较。
+
+| 输入轨迹 | 文件 | 找到这一步 |
+| --- | --- | --- |
+| 数据给定的回答 | [dataset.py](dataset.py)、[train.py](train.py) | 默认 `compute_fkl`，示例将 KL 与学生的监督损失混合；教师处于评估模式 |
+| 学生自己生成的回答 | [on_policy_distillation_train.py](on_policy_distillation_train.py) | `generate_sequences` 后在生成位置比较分布；看 [utils.py](utils.py) 的 `compute_rkl` |
+| 同样是学生生成，用策略梯度更新 | [on_policy_distillation_train_rl.py](on_policy_distillation_train_rl.py) | 找出采样 token 的师生 log-prob、优势、掩码与裁剪比值 |
+
+**练习与准备。** 用两个词的玩具分布 `(0.9, 0.1)`、`(0.6, 0.4)`，在[公式图](images/README.md)中交换 P、Q，看两次 KL 是否相同。真实运行需准备自己的 `data.json`、师生权重；基础脚本还加载教师 LoRA 目录，同时将两个模型移到 CUDA。下文保留原实验图、分数及其超参数局限；跨词表问题见[下一专题](../knowledge_distillation_llm_cross_tokenizer/README.md)。
+
+---
+
 ## 原理
 将待压缩的模型作为教师模型，将体积更小的模型作为学生模型，让学生模型在教师模型的监督下进行优化，将学生模型学习到教师模型的概率分布，通过kl散度进行控制。
 ## 方法
@@ -51,3 +65,5 @@ qwen2.5-3b作为教师模型，qwen2.5-0.5b作为学生模型\
 python on_policy_distillation_train.py
 ### rl
 python on_policy_distillation_train_rl.py
+
+[返回仓库学习地图](../README.md)

@@ -1,3 +1,13 @@
+# 用字符计数串起数据、SFT 和 GRPO（解题端快照）
+
+这是奖励可核对的小任务：先读数据如何构造，再看评分函数，最后对照两个训练入口，适合用纸笔跟踪一条样本。
+
+**本地阅读入口：** [`create_dataset.py`](create_dataset.py) → [`reward_function.py`](reward_function.py) → [`train_sft.sh`](train_sft.sh) → [`train_grpo.sh`](train_grpo.sh)
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/recipe/char_count/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 # Char Count
 ## Introduction
 Char count is a simple NLP task. We create it for beginners to grasp the idea of RLVR. The task can be trained using a tiny model (e.g., https://huggingface.co/HuggingFaceTB/SmolLM2-135M) on a consumer GPU with only 8GB.

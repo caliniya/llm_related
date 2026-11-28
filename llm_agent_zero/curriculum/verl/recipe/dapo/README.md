@@ -1,3 +1,13 @@
+# 框架版 DAPO 的采样与训练（出题端快照）
+
+main 负责启动，专用 Ray trainer 管任务循环，配置与数据准备另列；适合与仓库顶层的手写 DAPO 对照，而不是直接运行大模型脚本。
+
+**本地阅读入口：** [`main_dapo.py`](main_dapo.py) → [`dapo_ray_trainer.py`](dapo_ray_trainer.py) → [`config/`](config/README.md)
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/recipe/dapo/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 # Recipe: Decoupled Clip and Dynamic Sampling Policy Optimization (DAPO)
 
 > Open-Source Algorithm Implementation & Expriement Running: [Yuxuan Tong](https://tongyx361.github.io/), [Guangming Sheng](https://hk.linkedin.com/in/guangming-sheng-b50640211)

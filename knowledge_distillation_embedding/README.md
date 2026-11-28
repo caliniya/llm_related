@@ -1,4 +1,15 @@
-# EMBEDDING蒸馏
+# 向量蒸馏：学生学的是候选文档之间的相对分数
+
+对同一个 query，教师和学生分别给正、负文档打相似度分，再让学生的分数分布接近教师。这里对齐的是**一组候选的排序信号**，不是强制两种模型的向量逐维相等。
+
+1. [data_process.py](data_process.py) 采样负例；选择[本地教师打分](get_distillation_data_local.py)或[兼容的向量服务打分](get_distillation_data_openai.py)，不需要两个都跑。先看一条结果中候选和教师分数的顺序是否对应。
+2. [dataset.py](dataset.py) 打包 query/候选；[train.py](train.py) 的 `last_token_pool`、`KGTrainer.compute_loss` 把学生相似度和教师分数转换成分布再计算 KL。标注文件、权重和输出目录需要另行配置。
+3. [merge.py](merge.py) 合并 LoRA，[evaluation.py](evaluation.py) 用验证数据做重排评测。务必核对训练与评测的 pooling 方式，否则分数差异不只来自蒸馏。
+
+**小练习。** 给同一 query 写一条正例和两条容易混淆的负例。假如只交换候选文本而没有交换教师分数，模型会学到什么？用下面已有实验的 MAP、MRR@10、NDCG@10 对照，但不要把该表当作新数据集上的预期分数。
+
+---
+
 ## 蒸馏原理
 
 ```mermaid
@@ -53,3 +64,5 @@ graph TD
 
 ## 模型数据连接
 https://pan.quark.cn/s/4c82c4d253ac
+
+[返回仓库学习地图](../README.md)

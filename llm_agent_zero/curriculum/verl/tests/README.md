@@ -1,3 +1,26 @@
+# 把测试当成可核对的接口示例（出题端快照）
+
+从不依赖整次训练的协议、配置断言开始，再读 trainer 与 worker 的小范围测试；special_e2e 等目录需要的环境与普通单测不同。
+
+**本地阅读入口：** [`test_protocol_on_cpu.py`](test_protocol_on_cpu.py) → [`trainer/`](trainer/README.md) → [`workers/`](workers/README.md) → [`special_e2e/`](special_e2e/README.md)
+
+**其他子目录：**
+
+- [`experimental/`](experimental/README.md)：实验性功能的回归样例
+- [`interactions/`](interactions/README.md)：多轮反馈及注册表的测试
+- [`models/`](models/README.md)：模型兼容与序列并行测试
+- [`single_controller/`](single_controller/README.md)：控制器如何分派数据和合并结果
+- [`special_distributed/`](special_distributed/README.md)：需要多 GPU 的独立单测
+- [`special_npu/`](special_npu/README.md)：Ascend NPU 上的专用回归例子
+- [`special_sanity/`](special_sanity/README.md)：文档、配置与仓库结构的静态检查
+- [`special_standalone/`](special_standalone/README.md)：独立运行的内存缓冲区测试
+- [`tools/`](tools/README.md)：工具基类的接口测试
+- [`utils/`](utils/README.md)：工具层的数值和工程边界
+
+[上一级](../README.md) · [共用讲解与自检](../../../../code-r1/tests/README.md) · [仓库学习地图](../../../../README.md)
+
+---
+
 # Tests layout
 
 Each folder under tests/ corresponds to a test category for a sub-namespace in verl. For instance:

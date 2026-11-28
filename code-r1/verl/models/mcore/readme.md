@@ -1,3 +1,19 @@
+# Megatron-Core：配置转换、模型构造与参数映射
+
+先把 HF 配置转换为 mcore 配置，再读模型构建、前向和权重映射。下方原说明给出这一迁移的来龙去脉与并行约束。
+
+**阅读入口：** [`config_converter.py`](config_converter.py) → [`model_initializer.py`](model_initializer.py) → [`model_forward.py`](model_forward.py) → [`weight_converter.py`](weight_converter.py)
+
+**自检：** 两个实现即使具有相同张量形状，为什么仍要核对参数名字、排列和分片轴？
+
+**其他子目录：**
+
+- [`qwen2_5_vl/`](qwen2_5_vl/README.md)：mcore 中的 Qwen2.5-VL 视觉与语言组件
+
+[上一级](../README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../README.md)
+
+---
+
 # verl Megatron-Core Models
 The earlier versions of verl use `Megatron-LM` 0.4 and workaround huggingface model classes. To better use the latest features and speedup of modern Megatron, we are migrating to `Megatron-Core`(mcore), and use the recommended `GPTModel` class for all language models. With mcore `GPTModel`, we can use the latest features like `context parallel`, `expert parallel`, `dist_checkpointing`, etc. and we can update mcore with little effort in the future for new features.
 

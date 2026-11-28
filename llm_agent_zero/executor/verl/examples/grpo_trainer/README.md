@@ -1,3 +1,13 @@
+# 把 GRPO 的概念对应到启动参数（解题端快照）
+
+同目录有多种模型和后端；先看一个数学任务的常规脚本，再看 Megatron 版，不需要启动大型模型才能阅读。
+
+**本地阅读入口：** [`run_qwen2-7b_math.sh`](run_qwen2-7b_math.sh) → [`run_qwen2-7b_math_megatron.sh`](run_qwen2-7b_math_megatron.sh)
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/examples/grpo_trainer/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 # Group Relative Policy Optimization (GRPO)
 
 In reinforcement learning, classic algorithms like PPO rely on a "critic" model to estimate the value of actions, guiding the learning process. However, training this critic model can be resource-intensive. 

@@ -1,3 +1,15 @@
+# PPO 的 actor、critic 与奖励配置
+
+同一目录展示多种并行方式与奖励来源。先从含奖励模型的例子辨认角色，再比较序列平衡、显存或后端选项。
+
+**阅读入口：** [`run_qwen2-7b_rm.sh`](run_qwen2-7b_rm.sh) → [`run_qwen2-7b_rm_seq_balance.sh`](run_qwen2-7b_rm_seq_balance.sh)
+
+**自检：** 哪组参数会改变奖励的来源，哪组只改变一个训练批如何分配？
+
+[上一级](../README.md) · [本实验入口](../../README.md) · [仓库学习地图](../../../README.md)
+
+---
+
 # Proximal Policy Optimization (PPO)
 
 Proximal Policy Optimization (PPO) is a family of policy gradient methods for reinforcement learning, proposed by OpenAI in 2017. PPO strikes a balance between simplicity, stability, and performance, making it one of the most widely used algorithms in modern RL applications, including large-scale language model fine-tuning.

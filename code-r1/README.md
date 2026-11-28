@@ -1,3 +1,28 @@
+# Code-R1：一条代码任务怎样变成策略的奖励？
+
+这里既包含完整的 verl 框架快照，也有本实验自己的代码任务数据和评分逻辑。**第一次读只需三个文件**，不必先安装整个框架。
+
+| 顺序 | 本地入口 | 要跟住的数据 |
+| --- | --- | --- |
+| 1. 准备样本 | [data/data_process.ipynb](data/data_process.ipynb) | 从 `python-codes-25k.jsonl` 取指令，产生 `code_train.parquet`、`code_val.parquet`；找出 `prompt`、`reward_model` 和 `extra_info` |
+| 2. 观察奖励 | [my_reward/code.py](my_reward/code.py) | 从 `compute_score` 看输出标签顺序、代码结果、回答判定如何影响得分；区分本地格式判断与依赖外部服务的判断 |
+| 3. 把两者接起来 | [grpo_trainer.yaml](verl/trainer/config/grpo_trainer.yaml) | 找到训练/验证文件和 `custom_reward_function.path`，再进[训练器](verl/trainer/README.md)看它们何时被消费 |
+
+**无需模型的练习。** 给一份固定的假回答标出格式段和答案段，仅阅读格式检查分支；用手写的固定返回值代表执行结果。不要在宿主机执行生成的代码。完整实验另需数据、模型、GPU、受隔离的评测服务和裁判服务；配置中的作者绝对路径不是当前仓库布局。
+
+**框架地图：**[源码](verl/README.md) · [示例](examples/README.md) · [进阶配方](recipe/README.md) · [文档](docs/README.md) · [测试](tests/README.md) · [Search-R1 扩展](search_r1/README.md)。[返回仓库学习地图](../README.md)。以下保留随仓库附带的上游 verl 说明、引用与致谢。
+
+### 本份快照的目录入口
+
+| 想看什么 | 本地导读 |
+| --- | --- |
+| 实验数据与任务扩展 | [样本转换](data/README.md) · [代码任务奖励](my_reward/README.md) · [生成与检索扩展](search_r1/README.md) |
+| 训练框架 | [核心源码](verl/README.md) · [启动样例](examples/README.md) · [进阶配方](recipe/README.md) |
+| 文档、环境与验证 | [文档源码](docs/README.md) · [镜像与依赖](docker/README.md) · [转换与诊断脚本](scripts/README.md) · [测试用例](tests/README.md) |
+| 上游项目维护（可跳过） | [协作与 CI](.github/README.md) · [代码评审配置](.gemini/README.md) |
+
+---
+
 <div align="center">
  👋 Hi, everyone! 
     verl is a RL training library initiated by <b>ByteDance Seed team</b> and maintained by the verl community.
@@ -75,7 +100,7 @@ verl is fast with:
 - **vLLM**, **SGLang** and **HF Transformers** for rollout generation.
 - Compatible with Hugging Face Transformers and Modelscope Hub: [Qwen-3](https://github.com/volcengine/verl/blob/main/examples/grpo_trainer/run_qwen3-8b.sh), Qwen-2.5, Llama3.1, Gemma2, DeepSeek-LLM, etc
 - Supervised fine-tuning.
-- Reinforcement learning with [PPO](examples/ppo_trainer/), [GRPO](examples/grpo_trainer/), [ReMax](examples/remax_trainer/), [REINFORCE++](https://verl.readthedocs.io/en/latest/examples/config.html#algorithm), [RLOO](examples/rloo_trainer/), [PRIME](recipe/prime/), [DAPO](recipe/dapo/), [DrGRPO](recipe/drgrpo), [KL_Cov & Clip_Cov](recipe/entropy) etc.
+- Reinforcement learning with [PPO](examples/ppo_trainer/), [GRPO](examples/grpo_trainer/), [ReMax](examples/remax_trainer/), [REINFORCE++](https://verl.readthedocs.io/en/latest/examples/config.html#algorithm), [RLOO](examples/rloo_trainer/), [PRIME](recipe/prime/), [DAPO](recipe/dapo/), [DrGRPO](docs/algo/grpo.md#drgrpo), [KL_Cov & Clip_Cov](recipe/entropy) etc.
   - Support model-based reward and function-based reward (verifiable reward) for math, [coding](https://github.com/volcengine/verl/tree/main/recipe/dapo), etc
   - Support vision-language models (VLMs) and [multi-modal RL](examples/grpo_trainer/run_qwen2_5_vl-7b.sh) with Qwen2.5-vl, Kimi-VL
   - [Multi-turn with tool calling](https://github.com/volcengine/verl/tree/main/examples/sglang_multiturn)

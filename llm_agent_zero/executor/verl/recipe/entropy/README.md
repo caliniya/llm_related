@@ -1,3 +1,18 @@
+# 从策略熵观察更新受哪些 token 影响（解题端快照）
+
+此配方给出 Clip-Cov 与 KL-Cov 等配置，专用 trainer、奖励和脚本各管一段。读入口后对照两种实验设置，别从曲线猜公式。
+
+**本地阅读入口：** [`main_entropy.py`](main_entropy.py) → [`entropy_ray_trainer.py`](entropy_ray_trainer.py) → [`7b_clip_cov.sh`](7b_clip_cov.sh) → [`7b_kl_cov.sh`](7b_kl_cov.sh)
+
+**其他子目录：**
+
+- [`config/`](config/README.md)：熵实验的参数入口
+- [`reward_score/`](reward_score/README.md)：熵实验使用的任务评分接口
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/recipe/entropy/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 <div align="center">
 
 # The Entropy Mechanism of Reinforcement Learning for Large Language Model Reasoning.

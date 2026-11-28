@@ -1,3 +1,21 @@
+# 出题端专用的 verl 快照
+
+从[出题启动参数](../run.sh) → [本地 GRPO 配置](verl/trainer/config/grpo_trainer.yaml) → [奖励接入层](verl/trainer/ppo/reward.py) → [出题评分](../curriculum_reward.py)阅读。这里处理的是一批候选**问题**，并调用解题服务得到难度等反馈；它不是解题端的多数投票逻辑。
+
+通用的 `DataProto`、worker 和调度分层可查[共享源码导读](../../../code-r1/verl/README.md)。配置、导入与奖励回调请保留本份，不要和另一个同名包混用。下方保留随此快照附带的上游说明。
+
+[返回仓库学习地图](../../../README.md)
+
+### 本份快照的目录入口
+
+| 想看什么 | 本地导读 |
+| --- | --- |
+| 训练框架 | [核心源码](verl/README.md) · [启动样例](examples/README.md) · [进阶配方](recipe/README.md) |
+| 文档、环境与验证 | [文档源码](docs/README.md) · [镜像与依赖](docker/README.md) · [转换与诊断脚本](scripts/README.md) · [测试用例](tests/README.md) |
+| 上游项目维护（可跳过） | [协作与 CI](.github/README.md) · [代码评审配置](.gemini/README.md) |
+
+---
+
 <div align="center">
  👋 Hi, everyone! 
     verl is a RL training library initiated by <b>ByteDance Seed team</b> and maintained by the verl community.
@@ -75,7 +93,7 @@ verl is fast with:
 - **vLLM**, **SGLang** and **HF Transformers** for rollout generation.
 - Compatible with Hugging Face Transformers and Modelscope Hub: [Qwen-3](https://github.com/volcengine/verl/blob/main/examples/grpo_trainer/run_qwen3-8b.sh), Qwen-2.5, Llama3.1, Gemma2, DeepSeek-LLM, etc
 - Supervised fine-tuning.
-- Reinforcement learning with [PPO](examples/ppo_trainer/), [GRPO](examples/grpo_trainer/), [ReMax](examples/remax_trainer/), [REINFORCE++](https://verl.readthedocs.io/en/latest/examples/config.html#algorithm), [RLOO](examples/rloo_trainer/), [PRIME](recipe/prime/), [DAPO](recipe/dapo/), [DrGRPO](recipe/drgrpo), [KL_Cov & Clip_Cov](recipe/entropy) etc.
+- Reinforcement learning with [PPO](examples/ppo_trainer/), [GRPO](examples/grpo_trainer/), [ReMax](examples/remax_trainer/), [REINFORCE++](https://verl.readthedocs.io/en/latest/examples/config.html#algorithm), [RLOO](examples/rloo_trainer/), [PRIME](recipe/prime/), [DAPO](recipe/dapo/), [DrGRPO](docs/algo/grpo.md#drgrpo), [KL_Cov & Clip_Cov](recipe/entropy) etc.
   - Support model-based reward and function-based reward (verifiable reward) for math, [coding](https://github.com/volcengine/verl/tree/main/recipe/dapo), etc
   - Support vision-language models (VLMs) and [multi-modal RL](examples/grpo_trainer/run_qwen2_5_vl-7b.sh) with Qwen2.5-vl, Kimi-VL
   - [Multi-turn with tool calling](https://github.com/volcengine/verl/tree/main/examples/sglang_multiturn)

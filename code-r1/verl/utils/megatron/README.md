@@ -1,0 +1,9 @@
+# Megatron 并行、优化器与存档辅助
+
+按数据被切分的维度选择 tensor、sequence 或 pipeline 模块，再看相应优化器、内存和分布式 checkpoint 接口。
+
+**阅读入口：** [`tensor_parallel.py`](tensor_parallel.py) → [`sequence_parallel.py`](sequence_parallel.py) → [`pipeline_parallel.py`](pipeline_parallel.py) → [`dist_checkpointing.py`](dist_checkpointing.py)
+
+**自检：** 将参数分片、按序列分片、按网络层分 stage 各画成一张小图，三者如何组合？
+
+[上一级](../README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../README.md)

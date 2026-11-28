@@ -1,3 +1,18 @@
+# 模型、后端和权重加载器如何配对（解题端快照）
+
+模型注册表选择对应实现，权重注册表挑选读写函数；Transformers、按模型写的 Megatron 层及通用 mcore 不是同一条路径。
+
+**本地阅读入口：** [`registry.py`](registry.py) → [`weight_loader_registry.py`](weight_loader_registry.py) → [`transformers/`](transformers/README.md) → [`mcore/`](mcore/readme.md)
+
+**其他子目录：**
+
+- [`llama/`](llama/README.md)：Llama 的分布式模型适配入口
+- [`qwen2/`](qwen2/README.md)：Qwen2 的分布式模型适配入口
+
+[上一级](../README.md) · [共用讲解与自检](../../../../../code-r1/verl/models/README.md) · [本实验入口](../../../README.md) · [仓库学习地图](../../../../../README.md)
+
+---
+
 # Models
 Common modelzoo such as huggingface/transformers stuggles when using Pytorch native model parallelism. Following the design principle of vLLM, we keep a simple, parallelizable, highly-optimized with packed inputs in verl. 
 ## Adding a New Huggingface Model
