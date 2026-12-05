@@ -2,3 +2,6 @@
 
 # Local Python virtual environments
 .venv/
+
+# Local novel pretraining runs
+/train_llm_from_scratch/runs/

@@ -1,0 +1,21 @@
+# 路径相对于 study/110；可以改成你自己的 JSONL 或分词器目录。
+[paths]
+train_data = "data/novels_pretrain.jsonl"
+tokenizer = "tokenizer"
+output_dir = "runs/pretrain_smoke"
+
+# 这是约 9000 万参数的稠密模型；词表大小由 tokenizer 自动决定。
+[model]
+n_layers = 12
+hidden_size = 768
+intermediate_size = 2304
+num_attention_heads = 12
+num_key_value_heads = 6
+max_seq_len = 768  # 含起止标记；想试 1024 时，在这里修改并重新分段。
+
+[training]
+steps = 20  # 默认只验流程，不是正式训练的步数。
+batch_size = 1
+gradient_accumulation_steps = 1
+learning_rate = 0.0002
+logging_steps = 1
