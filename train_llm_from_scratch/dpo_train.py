@@ -126,7 +126,7 @@ if __name__ == "__main__":
                             save_safetensors=False,
                             save_steps=100)          
     dataset = DPODataset('/home/user/wyf/train_model_from_scratch/dataset/dpo_data_512.json', tokenizer=tokenizer)
-    trainer = DPOTrainer(model=model, args=args, train_dataset=dataset, tokenizer=tokenizer, data_collator=data_collator)
+    trainer = DPOTrainer(model=model, args=args, train_dataset=dataset, processing_class=tokenizer, data_collator=data_collator)
     
     # 如果是初次训练resume_from_checkpoint为false，接着checkpoint继续训练，为True
     trainer.train(resume_from_checkpoint=False)

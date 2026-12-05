@@ -1,5 +1,5 @@
 import math
-from typing import List, Optional, Tuple, Union
+from typing import List, Optional, Tuple, Union, cast
 import torch
 import torch.nn.functional as F
 import torch.utils.checkpoint
@@ -45,6 +45,10 @@ def apply_rotate_pos_emb(q, k, cos, sin, unsqueeze_dim=2):
     return q_embed, k_embed
 
 class RotaryEmbedding(nn.Module):
+    # register_buffer 在运行时注册这两个张量，类型标注供编辑器识别。
+    cos_cached: torch.Tensor
+    sin_cached: torch.Tensor
+
     def __init__(self, dim, max_seq_len=1024):
         super(RotaryEmbedding, self).__init__()
         self.dim = dim
@@ -80,7 +84,8 @@ class Attention(nn.Module):
         self.head_dim = getattr(config, "head_dim", self.hidden_size // self.num_heads)
         self.num_key_value_heads = config.num_key_value_heads
         self.num_key_value_groups = self.num_heads // self.num_key_value_heads
-        self.k_cache, self.v_cache = None, None
+        self.k_cache: torch.Tensor | None = None
+        self.v_cache: torch.Tensor | None = None
         self.is_causal = True
         self.flash_attn = self.config.flash_attn
 
@@ -94,18 +99,18 @@ class Attention(nn.Module):
         
     def forward(self, hidden_states, use_kv_cache=False):
         b, s = hidden_states.shape[:2]
-        if use_kv_cache and self.eval():
-            if self.k_cache is None or self.k_cache.shape[1] != s-1:
-                q, k, v = self.q_proj(hidden_states), self.k_proj(hidden_states), self.v_proj(hidden_states)
-            else:
-                token = hidden_states[:, -1:, :]
-                q = torch.cat((torch.zeros_like(hidden_states[:, :-1, :]), self.q_proj(token)), dim=1)
-                k = torch.cat((self.k_cache, self.k_proj(token)), dim=1)
-                v = torch.cat((self.v_cache, self.v_proj(token)), dim=1)
-            self.k_cache, self.v_cache = k, v
-            
+        # self.eval() 会切换模式；检查当前模式应使用 self.training。
+        cache_enabled = use_kv_cache and not self.training
+        k_cache, v_cache = self.k_cache, self.v_cache
+        if cache_enabled and k_cache is not None and v_cache is not None and k_cache.shape[:2] == (b, s - 1):
+            token = hidden_states[:, -1:, :]
+            q = torch.cat((torch.zeros_like(hidden_states[:, :-1, :]), self.q_proj(token)), dim=1)
+            k = torch.cat((k_cache, self.k_proj(token)), dim=1)
+            v = torch.cat((v_cache, self.v_proj(token)), dim=1)
         else:
             q, k, v = self.q_proj(hidden_states), self.k_proj(hidden_states), self.v_proj(hidden_states)
+        if cache_enabled:
+            self.k_cache, self.v_cache = k, v
             
         q = q.view(b, s, self.num_heads, self.head_dim)
         k = k.view(b, s, self.num_key_value_heads, self.head_dim)
@@ -243,8 +248,8 @@ class LLM(PreTrainedModel):
         self.output = nn.Linear(self.config.hidden_size, self.config.vocab_size, bias=False) 
         self.token_embeddings.weight = self.output.weight
         self.apply(self._init_weights) 
-        self.loss = None 
-        
+        self.loss: torch.Tensor | None = None
+
         for pn, p in self.named_parameters():
             if pn.endswith('w3.weight') or pn.endswith('wo.weight'):
                 torch.nn.init.normal_(p, mean=0.0, std=0.02 / math.sqrt(2 * self.config.n_layers)) 
@@ -274,9 +279,10 @@ class LLM(PreTrainedModel):
             logits = self.output(hidden_states[:, [-1], :])  
             self.loss = None  
 
-        return CausalLMOutputWithPast(self.loss, logits)
-    
-    @torch.inference_mode
+        # 对齐 Transformers 的 FloatTensor 标注，不转换 loss 的 dtype。
+        return CausalLMOutputWithPast(loss=cast(torch.FloatTensor | None, self.loss), logits=logits)
+
+    @torch.inference_mode()
     def generate(self, inputs, eos, max_new_tokens, temperature=0.7, top_k=None, stream=True, repetition_penalty=1.,
                  use_kv_cache=True):
         
@@ -336,7 +342,7 @@ if __name__ == '__main__':
                             dataloader_pin_memory=True,
                             save_safetensors=False)          
     dataset = LLMDataset('./mobvoi_seq_monkey_general_open_corpus.jsonl', tokenizer=tokenizer, max_seq_len=512)
-    trainer = Trainer(model=model, args=args, train_dataset=dataset, tokenizer=tokenizer, data_collator=data_collator)
+    trainer = Trainer(model=model, args=args, train_dataset=dataset, processing_class=tokenizer, data_collator=data_collator)
     # 如果是初次训练resume_from_checkpoint为false，接着checkpoint继续训练，为True
     trainer.train(resume_from_checkpoint=False)
     trainer.save_model('./saves/model')
